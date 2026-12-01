@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-01
+
+### demo v1.15.0 / dev-workflow-bundle v2.45.0
+
+- **The data guide gate can commit what it edits.** Each question also offers `commit` next to `yes` / `no` (guide lines) and `apply` / `decline` (seed diff): the edit, then a commit holding only that file, under a subject the question shows in the repository's own style. `commit` is offered only for a file that is tracked, has no uncommitted changes, and sits on a branch; otherwise the question says why. Choosing it for both files makes two commits. A commit that fails, for example in a pre-commit hook, leaves the file edited and uncommitted and is named in the report; it is not retried. The new `scripts/commit-file.mjs` does the check and the commit; `allowed-tools` is unchanged and the return contract is unchanged.
+
 ## 2026-11-18
 
 ### dev-workflow v2.17.0 / dev-workflow-bundle v2.44.0

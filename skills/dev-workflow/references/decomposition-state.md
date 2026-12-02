@@ -26,7 +26,7 @@ subtasks:
 ---
 ```
 
-Validate on every read: the four top-level keys present, ids unique integers, `depends_on` only earlier existing ids with no cycles, every string non-empty except `pr` and `branch`, which may be null (a missing `branch` reads as null). With `pr_stack`, `trunk` and `top` are non-empty strings. Stop and report the first violation; the user repairs it. Once resolved, hold the state's location: the file's absolute path, or the artifact URL. "Write back" overwrites the file; for a URL it follows `state-artifact.md` § Write, and a `--resume` line shown to the user names the URL in place of `<slug>`. Never run two sessions against one local state file.
+Validate on every read: the four top-level keys present, ids unique integers, `depends_on` only earlier existing ids with no cycles, every string non-empty except `pr` and `branch`, which may be null (a missing `branch` reads as null). With `pr_stack`, `trunk` and `top` are non-empty strings. Stop and report the first violation; the user repairs it. Once resolved, hold the state's location: the file's absolute path, or the artifact URL. "Write back" reads the file again and overwrites it with that text plus only this run's changes, never renumbering or reordering subtasks; for a URL it follows `state-artifact.md` § Write. A `--resume` line shown to the user names the URL, or the path of a state file kept elsewhere than the path above, in place of `<slug>`. Never resume one local state file from two sessions at once.
 
 ## Resume
 
@@ -38,7 +38,7 @@ Validate on every read: the four top-level keys present, ids unique integers, `d
 
 ## Finish a subtask (Completion, decomposed runs only)
 
-1. If work items were excluded or deferred during this run and live only in prose, ask the user per item: add as a new `pending` subtask (with `depends_on` when order matters), merge into an existing pending subtask, or accept as out of scope.
+1. If work items were excluded or deferred during this run, live only in prose, and were given no disposition earlier in Completion, ask the user per item: add as a new `pending` subtask (with `depends_on` when order matters), merge into an existing pending subtask, or accept as out of scope.
 2. Mark the subtask `completed`; write back, unless the state is at a URL.
 3. Ask for an optional PR URL (USER GATE); set `pr` when given. With `pr_stack`, § Stacked PRs's "Finish" paragraph replaces this step and adds to steps 4–5.
 4. Write back when step 3 changed the state or the state is at a URL. Find the next runnable subtask. If one exists and `landed_count > 0`: tell the user to open a PR for this run's commits, then start a new session with `--resume <slug>`. If one exists and `landed_count` is 0: tell the user to commit and open a PR first, because the next run takes a fresh `<base-commit>` and uncommitted changes would end up in the next subtask's diff. Add, when rule files remain uncommitted, that those need committing too. Never push outside `submit` in § Stacked PRs's "Finish" paragraph.

@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-02
+
+### dev-workflow v2.18.0 / dev-workflow-bundle v2.46.0
+
+- **Default: disabled** — set `followups` in `.claude/dev-workflow.md` to opt in per project. **Work found outside the task can go to a follow-up state instead of the task's own subtasks.** With `followups` set to a state file path, a claude.ai artifact URL, or `artifact`, Completion asks about each work item the run noticed or deferred without doing it: `followup` adds it to the follow-up state, `drop` accepts it as out of scope. A run that was not decomposed is asked too; a decomposed run keeps its subtask choices next to these. The new `scripts/followups/append.mjs` writes the items and creates the file on the first one; `artifact` publishes a new page and reports its URL. With `followups` unset nothing new is asked and `references/followups.md` is never read.
+- **The follow-up state is resumed like any decomposed task.** It is an ordinary state file, so `/dev-workflow --resume <path or URL>` and `/mobpro --resume <path or URL>` work through its items.
+- **Behavior change from v2.17.0**: a write-back to a local state file reads the file again and applies only the run's own changes, so subtasks another session added in the meantime are kept. A `--resume` line for a state file kept outside its default location names its path.
+
 ## 2026-12-01
 
 ### demo v1.15.0 / dev-workflow-bundle v2.45.0

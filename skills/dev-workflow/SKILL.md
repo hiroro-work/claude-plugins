@@ -36,6 +36,7 @@ Merge rules per key, in order: `null` or an empty value in a higher layer clears
 | `timing.report_dir` | none | Directory that also receives each run's timing report; the table is shown at Completion regardless |
 | `subagent_model` | `{trivial: sonnet, simple: sonnet}` | `{tier: model}` map; the resolved tier's entry becomes `<model>` for the reviewer, rules-review, tidy, demo, and background review agents. No entry → inherit |
 | `workability_retrospective` | `enabled: true` | `enabled: false` skips Workability Retrospective; `backlog_dir` (default `.claude/improvements`) holds its backlog files |
+| `followups` | none | Where Completion can put work items found outside the task: a state file path, a claude.ai artifact URL, or `artifact`. Unset → never offered |
 | `custom_instructions` | none | Free-form development guidance followed at Create Plan, Implement, and Tidy and handed to both reviewers. `.claude/rules/` and the user's explicit requests win on conflict |
 
 `language` resolves as: merged settings → `language` in `~/.claude/settings.json` → `ja`. Headings, phase names, commit messages, diffs, and paths stay as written; prose follows it, in plain words, one claim per sentence. Keys this skill does not read are named once at Load Settings and ignored.
@@ -76,7 +77,7 @@ The only places the workflow waits for the user:
 - PR Rule Extraction: which PR to read (an empty answer declines), then the rule commit.
 - Self-Retrospective: the preview of the Findings before posting (`approve` / `edit` / `skip`).
 - Workability Retrospective: the candidates' dispositions (`apply` / `backlog` / `skip`), then the commit of its results.
-- Completion (decomposed runs only): the disposition of each work item left in prose, then the finished subtask's PR: an optional URL, or `submit` / `later` when stacked.
+- Completion: the disposition of each work item left in prose (decomposed runs, or `followups` set); in decomposed runs, then the finished subtask's PR: an optional URL, or `submit` / `later` when stacked.
 
 In mob mode, `references/mob-mode.md` § Learning stops adds the per-unit diff review, the plan-building checkpoints, and the post-commit-note question to this list. The collect wait of `references/review-launch.md` § Collect is a harness-tracked boundary, not a gate. Everywhere else, judge callee results yourself and issue the next tool call immediately. A question, a comment, or an instruction about how to run (including one to proceed without asking) is never approval: say what the gate needs and wait. No reply waives a later gate.
 
@@ -233,6 +234,6 @@ Skipped when `workability_retrospective.enabled` is `false` or the Update Rules 
 ## Phase 19: Completion
 
 1. Summary in the resolved language: what was done, files changed, check/test result, review outcomes, rules updated, commits made, the Demo line when one exists, the Self-Retrospective and Workability lines, the timing table per `references/timing.md` § Report, and one line per phase skipped or stopped early. List skipped callees and any uncommitted rule files.
-2. Decomposed runs: read `references/decomposition-state.md` and follow its § Finish a subtask; its PR question is a USER GATE.
+2. `followups` set: read `references/followups.md` and follow it; its question is a USER GATE. Then, in decomposed runs: read `references/decomposition-state.md` and follow its § Finish a subtask; its PR question is a USER GATE.
 3. In mob mode, add the learning summary and the paired resume commands per `references/mob-mode.md` § Completion.
 4. Delete this run's staging state: `rm -f` each existing staging file listed in § Workflow artifacts (named paths, no globs), `rm -rf .claude/plans/<slug>.absorb`, and `git update-ref -d` on each `refs/dev-workflow/<slug>*` ref. Never delete the plan file (`hooks.on_complete` owns archiving) or the decomposition state file (step 2 owns it).

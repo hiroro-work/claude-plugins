@@ -1,6 +1,6 @@
 # State artifact
 
-Read from `decomposition-state.md` § Resume when the `--resume` argument is a claude.ai artifact URL, and from `decomposition.md` § Propose a split on `artifact`. Unqualified `§` references point into this file.
+Read from `decomposition-state.md` § Resume when the `--resume` argument is a claude.ai artifact URL, from `decomposition.md` § Propose a split on `artifact`, and from `followups.md` § Add. Unqualified `§` references point into this file.
 
 The state is the text inside the page's `<pre id="dev-workflow-state">`, with `&lt;`, `&gt;`, `&amp;` decoded: the state file text of `decomposition-state.md` § State file.
 

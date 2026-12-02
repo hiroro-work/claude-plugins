@@ -12,11 +12,11 @@ const skill = readFileSync(join(repoRoot, "skills", "dev-workflow", "SKILL.md"),
 
 test("SKILL.md stays under the character budget", () => {
   const chars = [...skill].length;
-  assert.ok(chars <= 29041, `SKILL.md is ${chars} chars; budget is 29041 — cut, do not move to references`);
+  assert.ok(chars <= 29344, `SKILL.md is ${chars} chars; budget is 29344 — cut, do not move to references`);
 });
 
 // Outside the default read path; counted under their own budget.
-const conditional = ["crit-gate.md", "plan-artifact.md", "decomposition-state.md", "state-artifact.md", "browser-gate.md"];
+const conditional = ["crit-gate.md", "plan-artifact.md", "decomposition-state.md", "state-artifact.md", "browser-gate.md", "followups.md"];
 
 // Budgets are ratchets: raise deliberately, in a commit that changes the number here.
 test("SKILL.md plus the reference tree stays under the tree budget", () => {
@@ -25,13 +25,13 @@ test("SKILL.md plus the reference tree stays under the tree budget", () => {
   const excluded = new Set(["mob-mode.md", ...conditional]);
   const refs = readdirSync(dir).filter((f) => f.endsWith(".md") && !excluded.has(f));
   const total = [...skill].length + refs.reduce((n, f) => n + [...readFileSync(join(dir, f), "utf8")].length, 0);
-  assert.ok(total <= 70953, `SKILL.md + counted references total ${total} chars; budget is 70953`);
+  assert.ok(total <= 71256, `SKILL.md + counted references total ${total} chars; budget is 71256`);
 });
 
 test("the conditionally-read references stay under their own budget", () => {
   const dir = join(repoRoot, "skills", "dev-workflow", "references");
   const total = conditional.reduce((n, f) => n + [...readFileSync(join(dir, f), "utf8")].length, 0);
-  assert.ok(total <= 21017, `the conditionally-read references total ${total} chars; budget is 21017`);
+  assert.ok(total <= 23925, `the conditionally-read references total ${total} chars; budget is 23925`);
 });
 
 test("mob-mode.md stays under its own budget", () => {

@@ -22,7 +22,7 @@ EOF
 
 - A path: that path.
 - A claude.ai artifact URL: read `state-artifact.md` and follow its § Write with the follow-up state's `slug`; in place of its step 2, overwrite its step 3 file with step 1's text and run the call on that file, then continue step 3 from its `page.mjs` command, without rewriting that file.
-- `artifact`: `dev-workflow.followups.md` in a new directory outside the repository (under the session's scratchpad directory, else the OS temp directory). Run the call, then read `state-artifact.md` and follow its § Create step 1 with that file as the state; retry a failed publish once after 1–2 seconds. The returned URL is the follow-up state's, never this run's state location. Tell the user to set `followups` to it.
+- `artifact`: `dev-workflow.followups.md` in a new directory outside the repository (under the session's scratchpad directory, else the OS temp directory). Run the call, then read `state-artifact.md` and follow its § Create step 1 with that file as the state; retry a failed publish once after 1–2 seconds. The returned URL is the follow-up state's, never this run's state location. `Edit` `followups` to that URL in the highest-precedence settings file that sets it to `artifact`, and name that file to the user; when the edit fails, tell them to set it.
 
 The call exits non-zero → say `followups-add-failed (<reason>)` in one line; `<reason>` is its last non-empty stderr line cut to 80 chars, or `(no stderr)`. A publish that failed twice → say `state-artifact.md` § Write step 4's `state-publish-failed` line. After either line, or the one § Write itself said, list the items left unwritten and go to the rest of Completion. Do not auto-recover (no write to another location, no overwrite of the file).
 

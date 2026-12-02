@@ -24,7 +24,7 @@ A guided development workflow with fixed phases in a fixed order. What changes b
 | 16 | PR Rule Extraction | **user gate**, `Skill(extract-rules)` | empty answer |
 | 17 | Self-Retrospective | **user gate**, `gh api` | `self_retrospective.feedback` unset, or skipped at the phase 15 gate |
 | 18 | Workability Retrospective | **user gate**, project tooling candidates | `workability_retrospective.enabled: false`, or skipped at the phase 15 gate |
-| 19 | Completion | summary | never |
+| 19 | Completion | summary; **user gate** for work items left undone, in decomposed runs or with `followups` set | never |
 
 A skipped phase is marked completed with its reason. The difficulty tier (Trivial / Simple / Moderate / Complex) is assessed at Task Decomposition and re-checked once against the drafted plan at the end of Create Plan, where it can only rise (a plan that turns out to carry a real design decision lifts Simple to Moderate and reopens the skipped rows). After that it never changes.
 
@@ -88,6 +88,7 @@ timing:
   report_dir: "docs/timing"  # optional; the table is always shown at Completion
 workability_retrospective:
   enabled: true              # set false to skip; backlog_dir defaults to .claude/improvements
+followups: ".claude/plans/dev-workflow.followups.md"   # optional; a state file path, an artifact URL, or "artifact"
 hooks:
   on_complete:
     - "Skill(work-complete)"
@@ -99,6 +100,16 @@ Flags: `--fast` skips Plan Review and Polish Prose; `--deep` runs Plan Review in
 Commands in `check_commands` must match the Bash patterns the skill allows (pnpm / npm / yarn / bun / bundle exec / make lint|format|test|typecheck|check / pytest / poetry / uv / cargo / go). Others, and shell strings in `hooks.on_complete`, trigger a permission prompt.
 
 `/dev-workflow --init` detects the commands, writes `.claude/dev-workflow.md`, and generates the `run-tests` skill. Start a new session before the first run.
+
+## Follow-ups
+
+A run often turns up work that has nothing to do with its task. Adding it to the task's own subtasks keeps that task from ever finishing. With `followups` set, Completion asks about each work item the run noticed or deferred without doing it: `followup` adds it to the follow-up state, `drop` accepts it as out of scope, and a decomposed run still offers adding it as a subtask or merging it into one. Without `followups`, nothing here is asked and nothing is read.
+
+- The follow-up state is an ordinary state file, so `/dev-workflow --resume <path>` or `/mobpro --resume <path>` works through its items, asking which one to take. With the path in the example above, `--resume followups` is enough.
+- Items from different tasks collect in the one file. Each carries what to change, where, and the task it was found during.
+- The file is created on the first item. Whether it enters commits follows your `.gitignore`; `.claude/plans/` is normally ignored.
+- To share the list with a team, set `followups: "artifact"`. The first item publishes a new private claude.ai artifact and the run tells you its URL; put that URL in `followups`, or every run publishes another page.
+- Do not resume one state file from two sessions at once. Adding follow-ups from another session while the file is being resumed is safe: each write-back reads the file again first.
 
 ## Decomposed tasks
 

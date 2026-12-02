@@ -31,7 +31,7 @@ test("SKILL.md plus the reference tree stays under the tree budget", () => {
 test("the conditionally-read references stay under their own budget", () => {
   const dir = join(repoRoot, "skills", "dev-workflow", "references");
   const total = conditional.reduce((n, f) => n + [...readFileSync(join(dir, f), "utf8")].length, 0);
-  assert.ok(total <= 23925, `the conditionally-read references total ${total} chars; budget is 23925`);
+  assert.ok(total <= 24058, `the conditionally-read references total ${total} chars; budget is 24058`);
 });
 
 test("mob-mode.md stays under its own budget", () => {

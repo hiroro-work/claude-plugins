@@ -2,6 +2,10 @@
 
 ## 2026-12-02
 
+### dev-workflow v2.19.0 / dev-workflow-bundle v2.47.0
+
+- **`followups: "artifact"` is replaced with the new page's URL.** After the first item publishes the follow-up artifact, Completion writes its URL into the settings file that set `artifact` and names that file, so later runs add to the same page instead of publishing another. When the edit fails, the run tells you to set the URL yourself. **Behavior change from v2.18.0**: the run now edits that settings file; commit the change when the file is tracked.
+
 ### dev-workflow v2.18.0 / dev-workflow-bundle v2.46.0
 
 - **Default: disabled** — set `followups` in `.claude/dev-workflow.md` to opt in per project. **Work found outside the task can go to a follow-up state instead of the task's own subtasks.** With `followups` set to a state file path, a claude.ai artifact URL, or `artifact`, Completion asks about each work item the run noticed or deferred without doing it: `followup` adds it to the follow-up state, `drop` accepts it as out of scope. A run that was not decomposed is asked too; a decomposed run keeps its subtask choices next to these. The new `scripts/followups/append.mjs` writes the items and creates the file on the first one; `artifact` publishes a new page and reports its URL. With `followups` unset nothing new is asked and `references/followups.md` is never read.

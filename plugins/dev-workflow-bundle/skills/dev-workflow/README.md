@@ -108,7 +108,7 @@ A run often turns up work that has nothing to do with its task. Adding it to the
 - The follow-up state is an ordinary state file, so `/dev-workflow --resume <path>` or `/mobpro --resume <path>` works through its items, asking which one to take. With the path in the example above, `--resume followups` is enough.
 - Items from different tasks collect in the one file. Each carries what to change, where, and the task it was found during.
 - The file is created on the first item. Whether it enters commits follows your `.gitignore`; `.claude/plans/` is normally ignored.
-- To share the list with a team, set `followups: "artifact"`. The first item publishes a new private claude.ai artifact and the run tells you its URL; put that URL in `followups`, or every run publishes another page.
+- To share the list with a team, set `followups: "artifact"`. The first item publishes a new private claude.ai artifact, and the run replaces `artifact` with its URL in the settings file that set it, so later runs add to the same page. Commit that change when the settings file is tracked.
 - Do not resume one state file from two sessions at once. Adding follow-ups from another session while the file is being resumed is safe: each write-back reads the file again first.
 
 ## Decomposed tasks
